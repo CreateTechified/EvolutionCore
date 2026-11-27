@@ -202,7 +202,7 @@ public class PrimitiveOreFactory extends FueledPrimitiveMultiblockBase implement
                     syncManager.syncValue("import", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("import", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(),
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
                                     GTGuiTextures.CRUSHED_ORE_OVERLAY);
                 })
                 .build();
@@ -222,7 +222,7 @@ public class PrimitiveOreFactory extends FueledPrimitiveMultiblockBase implement
                     syncManager.syncValue("fuel", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("fuel", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(),
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
                                     GTGuiTextures.PRIMITIVE_FURNACE_OVERLAY);
                 })
                 .build();
@@ -250,7 +250,8 @@ public class PrimitiveOreFactory extends FueledPrimitiveMultiblockBase implement
                     syncManager.syncValue("export", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("export", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(), GTGuiTextures.PRIMITIVE_DUST_OVERLAY);
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
+                                    GTGuiTextures.PRIMITIVE_DUST_OVERLAY);
                 }).build();
     }
 
@@ -267,7 +268,7 @@ public class PrimitiveOreFactory extends FueledPrimitiveMultiblockBase implement
                     syncManager.syncValue("import_fluid", i, syncHandler);
                     return new FluidSlot()
                             .syncHandler("import_fluid", i)
-                            .background(theme.getFluidSlotTheme().theme().getBackground(), GTGuiTextures.SLOT_PRIMITIVE);
+                            .background(GTGuiTextures.SLOT_PRIMITIVE);
                 }).build();
     }
 

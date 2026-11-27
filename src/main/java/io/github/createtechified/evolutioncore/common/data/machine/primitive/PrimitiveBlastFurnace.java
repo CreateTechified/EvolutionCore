@@ -189,7 +189,7 @@ public class PrimitiveBlastFurnace extends FueledPrimitiveMultiblockBase impleme
                     syncManager.syncValue("import", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("import", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(),
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
                                     (i == 0) ? GTGuiTextures.PRIMITIVE_INGOT_OVERLAY : GTGuiTextures.PRIMITIVE_DUST_OVERLAY);
                 })
                 .build();
@@ -209,7 +209,7 @@ public class PrimitiveBlastFurnace extends FueledPrimitiveMultiblockBase impleme
                     syncManager.syncValue("fuel", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("fuel", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(),
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
                                     GTGuiTextures.PRIMITIVE_FURNACE_OVERLAY);
                 })
                 .build();
@@ -230,7 +230,7 @@ public class PrimitiveBlastFurnace extends FueledPrimitiveMultiblockBase impleme
                     syncManager.syncValue("export", i, syncHandler);
                     return new ItemSlot()
                             .syncHandler("export", i)
-                            .background(theme.getItemSlotTheme().theme().getBackground(),
+                            .background(GTGuiTextures.SLOT_PRIMITIVE,
                                     (i == 0) ? GTGuiTextures.PRIMITIVE_INGOT_OVERLAY :
                                             GTGuiTextures.PRIMITIVE_DUST_OVERLAY);
                 })
