@@ -14,6 +14,10 @@ public class LanguageHandler {
                 provider.add(gtRecipeType.getRegisteredName(), FormattingUtil.toEnglishName(gtRecipeType.getRegisteredName()));
             }
         }
+        provider.add("evolutioncore.multiblock.steam.steam_stored", "Steam: %s/%s mB");
+        provider.add("evolutioncore.multiblock.progress", "Progress: %ss/%ss [%s%%]");
+        provider.add("evolutioncore.multiblock.inputs", "Inputs:");
+        provider.add("evolutioncore.multiblock.outputs", "Outputs:");
         // TODO: make these better
         provider.add("evolutioncore.tooltip.steam_vent", "Exhausts Steam from Multiblocks");
         provider.add("evolutioncore.tooltip.steam_vent.warn", "⚠ | Obstruction of output prevents the machine from running more recipes.");
