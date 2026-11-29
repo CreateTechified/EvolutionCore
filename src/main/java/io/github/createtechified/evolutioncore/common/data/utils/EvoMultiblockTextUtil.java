@@ -26,7 +26,6 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderFluidIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.common.mui.GTByteBufAdapters;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import io.github.createtechified.evolutioncore.Reference;
 import io.github.createtechified.evolutioncore.common.data.machine.steam.HPSteamParallelMultiblockMachine;
 import io.github.createtechified.evolutioncore.common.data.machine.steam.LPSteamParallelMultiblockMachine;
@@ -328,9 +327,10 @@ public class EvoMultiblockTextUtil {
             if (itemOutput.chance() < itemOutput.maxChance()) {
                 countD = countD * runs * itemOutput.chance() / itemOutput.maxChance();
             }
-            count = Math.max(1, (int) Math.round(countD));
-            stack.setCount(count);
         }
+        count = Math.max(1, (int) Math.round(countD));
+        stack.setCount(count);
+
         return Optional.of(
                 Flow.row()
                         .coverChildrenHeight()
@@ -360,9 +360,10 @@ public class EvoMultiblockTextUtil {
             if (fluidOutput.chance() < fluidOutput.maxChance()) {
                 amountD = amountD * runs * fluidOutput.chance() / fluidOutput.maxChance();
             }
-            amount = Math.max(1, (int) Math.round(amountD));
-            stack.setAmount(amount);
         }
+        amount = Math.max(1, (int) Math.round(amountD));
+        stack.setAmount(amount);
+
         return Optional.of(
                 Flow.row()
                         .coverChildrenHeight()

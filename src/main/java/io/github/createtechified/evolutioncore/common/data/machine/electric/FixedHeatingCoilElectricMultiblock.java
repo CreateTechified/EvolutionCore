@@ -1,6 +1,7 @@
 package io.github.createtechified.evolutioncore.common.data.machine.electric;
 
 import brachy.modularui.api.drawable.IDrawable;
+import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.drawable.ColorType;
 import brachy.modularui.drawable.UITexture;
 import brachy.modularui.factory.PosGuiData;
@@ -16,12 +17,16 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.multiblock.error.CoilMatchingError;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
+import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
+import io.github.createtechified.evolutioncore.common.data.utils.EvoMultiblockTextUtil;
 import lombok.Getter;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.ArrayList;
+import java.util.List;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -71,6 +76,20 @@ public class FixedHeatingCoilElectricMultiblock extends WorkableElectricMultiblo
             this.coilTexture = coilTexture;
             getSyncDataHolder().markClientSyncFieldDirty("coilTexture");
         }
+    }
+
+    @Override
+    public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
+        List<IWidget> widgets = new ArrayList<>();
+        //widgets.add(GTMultiblockTextUtil.addEnergyTierLine(this, syncManager));
+        widgets.add(GTMultiblockTextUtil.addEnergyUsageExactLine(this, syncManager));
+        widgets.add(GTMultiblockTextUtil.addUnformedWarning(this, syncManager));
+        widgets.add(GTMultiblockTextUtil.addWorkingStatusLine(this, syncManager));
+        widgets.addAll(GTMultiblockTextUtil.addRecipeFailReasonLines(this, syncManager));
+        widgets.add(EvoMultiblockTextUtil.addProgressLine(this, syncManager));
+        widgets.add(EvoMultiblockTextUtil.addInputLines(this, syncManager));
+        widgets.add(EvoMultiblockTextUtil.addOutputLines(this, syncManager));
+        return widgets;
     }
 
     @Override
