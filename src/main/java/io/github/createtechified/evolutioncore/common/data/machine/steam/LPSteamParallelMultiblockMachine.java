@@ -14,8 +14,11 @@ import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ListWidget;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
+import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -139,6 +142,11 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
         return total;
     }
 
+    @Override
+    public long getDisplayRecipeVoltage() {
+        return GTValues.V[recipeTier];
+    }
+
     public int getRecipeTier() {return recipeTier;}
 
     public long getRecipeEUt() {
@@ -148,9 +156,16 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
         return lastRecipe.getInputEUt().getTotalEU();
     }
 
+    public long getRecipeVoltage() {
+        if (!isActive()) return 0L;
+        GTRecipe lastRecipe = recipeLogic.getLastUnrolledRecipe();
+        if (lastRecipe == null) return 0L;
+        return lastRecipe.getInputEUt().voltage();
+    }
+
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
-        mainWidget.size(170, 76).background(GTGuiTextures.DISPLAY_STEEL);
+        mainWidget.size(170, 114).background(GTGuiTextures.DISPLAY_STEEL);
         IntSyncValue steamAmount = syncManager.getOrCreateSyncHandler("steamAmount", IntSyncValue.class,
                 () -> new IntSyncValue(this::getTotalSteamAmount));
         IntSyncValue steamCapacity = syncManager.getOrCreateSyncHandler("steamCapacity", IntSyncValue.class,
@@ -162,24 +177,25 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
 
         var listWidget = new ListWidget<>()
                 .width(170 - 6)
-                .height(76)
+                .height(114)
                 .childSeparator(Icon.EMPTY_2PX)
                 .crossAxisAlignment(Alignment.CrossAxis.START)
                 .posRel(Alignment.CenterLeft);
 
         listWidget
-                .child(EvoMultiblockTextUtil.addEnergyTierLine(this, syncManager))
-                .child(EvoMultiblockTextUtil.addEnergyUsageLine(this, syncManager))
+                .child(Text.dynamic(() -> Component.translatable("evolutioncore.multiblock.steam.steam_stored", FormattingUtil.formatNumbers(steamAmount.getIntValue()), FormattingUtil.formatNumbers(steamCapacity.getIntValue())).withStyle(ChatFormatting.GRAY)).asWidget().setEnabledIf((w) -> isFormed))
+                //.child(EvoMultiblockTextUtil.addEnergyTierLine(this, syncManager))
+                //.child(EvoMultiblockTextUtil.addEnergyUsageLine(this, syncManager))
                 .child(EvoMultiblockTextUtil.addEnergyUsageExactLine(this, syncManager))
                 .child(GTMultiblockTextUtil.addUnformedWarning(this, syncManager))
-                .child(Text.dynamic(() -> Component.translatable("gtceu.multiblock.steam.steam_stored", FormattingUtil.formatNumbers(steamAmount.getIntValue()), FormattingUtil.formatNumbers(steamCapacity.getIntValue())).withStyle(ChatFormatting.WHITE)).asWidget().setEnabledIf((w) -> isFormed))
                 .child(GTMultiblockTextUtil.addWorkingStatusLine(this, syncManager));
         for (var child : GTMultiblockTextUtil.addRecipeFailReasonLines(this, syncManager))
             listWidget.child(child);
         listWidget
-                .child(GTMultiblockTextUtil.addProgressLine(this, syncManager))
-                .child(GTMultiblockTextUtil.addParallelLine(this, syncManager))
-                .child(GTMultiblockTextUtil.addOutputLines(this, syncManager));
+                .child(EvoMultiblockTextUtil.addProgressLine(this, syncManager))
+                .child(EvoMultiblockTextUtil.addInputLines(this, syncManager))
+                .child(EvoMultiblockTextUtil.addOutputLines(this, syncManager));
+
         mainWidget.child(new ParentWidget<>()
                 .size(0, 0)
                 .child(GTGuiTextures.STEAM_DIAL_STEEL.asWidget()
