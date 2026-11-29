@@ -47,5 +47,8 @@ public class LanguageHandler {
         provider.add("evolutioncore.tooltip.fusion_alloying_chamber", "Can Parallelize with Parallel Control Hatches.\nFor every 900K §7above the recipe temperature, a multiplicative §r95% §7energy multiplier is applied pre-overclocking.§r\nFor every 1800K §7above the recipe temperature, one overclock becomes §r100% efficient §7(perfect overclock).§r\nFor every voltage tier above §bMV§7, temperature is increased by §r100K"); // This line proves why I need an ultrawide... lol
         provider.add("evolutioncore.tooltip.large_chemical_plant", "An Advanced Chemical Reactor.\nCan Parallelize with Parallel Control Hatches.");
         provider.add("evolutioncore.tooltip.simple_fission_reactor", "A simple fission reactor, utilizes fuel rods to generate energy.\n§c⚠ | Safety has not been proven. Meltdowns may occur.");
+        provider.add("evolutioncore.tooltip.quantum_infused_stem_cells", "Still Raw Intelligence..");
+        provider.add("evolutioncore.tooltip.raw_circuit", "Raw Circuit");
+        provider.add("evolutioncore.tooltip.gps_device", "Where even am I?");
     }
 }
