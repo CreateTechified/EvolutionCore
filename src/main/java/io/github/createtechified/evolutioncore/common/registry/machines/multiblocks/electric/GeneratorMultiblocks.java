@@ -66,7 +66,7 @@ public class GeneratorMultiblocks {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_deepslate_wall"))))
                     .build()) // ^ We force Create, so this should be fine. If anything breaks it's your fault.
             .workableCasingModel(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), EvolutionCoreMod.id("block/machines/simple_fission_reactor"))
-            .langValue("Simple Fission Reactor")
+            .lang("Simple Fission Reactor")
             .tooltips(Component.translatable("evolutioncore.tooltip.simple_fission_reactor").withStyle(ChatFormatting.GRAY))
             .register();
 }

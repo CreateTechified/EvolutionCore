@@ -58,7 +58,7 @@ public class SteamMultiblocksLP {
                     .where('V', Predicates.abilities(EvoMultiParts.STEAM_VENT))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), EvolutionCoreMod.id("block/machines/lp_steam_alloy_kiln"))
-            .langValue("Low Pressure Steam Alloy Kiln")
+            .lang("Low Pressure Steam Alloy Kiln")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_alloy_kiln.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -88,7 +88,7 @@ public class SteamMultiblocksLP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_ochrum_wall"))))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_grinder"))
-            .langValue("Low Pressure Steam Grinder")
+            .lang("Low Pressure Steam Grinder")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_grinder.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -119,7 +119,7 @@ public class SteamMultiblocksLP {
                     .where('Q', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_ochrum_bricks"))))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/multiblock/steam_oven"))
-            .langValue("Low Pressure Steam Oven")
+            .lang("Low Pressure Steam Oven")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_oven.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -152,7 +152,7 @@ public class SteamMultiblocksLP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_ochrum_wall"))))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), EvolutionCoreMod.id("block/machines/lp_steam_separator"))
-            .langValue("Low Pressure Steam Separator")
+            .lang("Low Pressure Steam Separator")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_separator.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -190,7 +190,7 @@ public class SteamMultiblocksLP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_ochrum_wall"))))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), EvolutionCoreMod.id("block/machines/lp_steam_purifier"))
-            .langValue("Low Pressure Steam Purifier")
+            .lang("Low Pressure Steam Purifier")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_purifier.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -223,7 +223,7 @@ public class SteamMultiblocksLP {
                     .where('G', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "metal_girder"))))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/machines/forge_hammer"))
-            .langValue("Low Pressure Steam Impact Forge")
+            .lang("Low Pressure Steam Impact Forge")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_impact_forge.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();
@@ -257,7 +257,7 @@ public class SteamMultiblocksLP {
                     .where('B', Predicates.blocks(GTBlocks.BRONZE_HULL.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("Low Pressure Steam Ore Factory")
+            .lang("Low Pressure Steam Ore Factory")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_ore_factory.l").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.BRONZE.getId())
             .register();

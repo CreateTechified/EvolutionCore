@@ -59,7 +59,7 @@ public class SteamMultiblocksHP {
                     .where('V', Predicates.abilities(EvoMultiParts.STEAM_VENT))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_alloy_kiln"))
-            .langValue("High Pressure Steam Alloy Kiln")
+            .lang("High Pressure Steam Alloy Kiln")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_alloy_kiln.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -89,7 +89,7 @@ public class SteamMultiblocksHP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_deepslate_wall"))))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_grinder"))
-            .langValue("High Pressure Steam Grinder")
+            .lang("High Pressure Steam Grinder")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_grinder.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -120,7 +120,7 @@ public class SteamMultiblocksHP {
                     .where('Q', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_deepslate_bricks"))))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_oven"))
-            .langValue("High Pressure Steam Oven")
+            .lang("High Pressure Steam Oven")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_oven.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -153,7 +153,7 @@ public class SteamMultiblocksHP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_deepslate_wall"))))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_separator"))
-            .langValue("High Pressure Steam Separator")
+            .lang("High Pressure Steam Separator")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_separator.h").withStyle(ChatFormatting.GRAY), Component.translatable("evolutioncore.tooltip.steam_separator.h.apology").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -191,7 +191,7 @@ public class SteamMultiblocksHP {
                     .where('W', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "cut_deepslate_wall"))))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_purifier"))
-            .langValue("High Pressure Steam Purifier")
+            .lang("High Pressure Steam Purifier")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_purifier.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -224,7 +224,7 @@ public class SteamMultiblocksHP {
                     .where('G', Predicates.blocks(Objects.requireNonNull(GeneralHelpers.getBlockFromNamespaceAndID("create", "metal_girder"))))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), GTCEu.id("block/machines/forge_hammer"))
-            .langValue("High Pressure Steam Impact Forge")
+            .lang("High Pressure Steam Impact Forge")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_impact_forge.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -253,7 +253,7 @@ public class SteamMultiblocksHP {
                     .where('M', Predicates.abilities(EvoMultiParts.STEAM_VENT).setExactLimit(1))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/hp_steam_blast_furnace"))
-            .langValue("Steam Boosted Blast Furnace")
+            .lang("Steam Boosted Blast Furnace")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_blast_furnace.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();
@@ -287,7 +287,7 @@ public class SteamMultiblocksHP {
                     .where('B', Predicates.blocks(GTBlocks.STEEL_HULL.get()))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("High Pressure Steam Ore Factory")
+            .lang("High Pressure Steam Ore Factory")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_ore_factory.h").withStyle(ChatFormatting.GRAY))
             .themeId(GTGuiTheme.STEEL.getId())
             .register();

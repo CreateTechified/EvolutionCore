@@ -31,7 +31,7 @@ public class EvoMultiParts {
             .abilities(STEAM_VENT)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_steam_vent"))
-            .langValue("Steam Venting Hatch")
+            .lang("Steam Venting Hatch")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_vent"),
                     Component.translatable("gtceu.machine.steam_bus.tooltip"),
                     Component.translatable("evolutioncore.tooltip.steam_vent.warn").withStyle(ChatFormatting.RED))
@@ -45,7 +45,7 @@ public class EvoMultiParts {
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_fluid_hatch_input"), GTCEu.id("block/overlay/machine/overlay_pipe"), GTCEu.id("block/overlay/machine/overlay_pipe_in_emissive"))
             .themeId(GTGuiTheme.BRONZE.getId())
-            .langValue("Steam Input Hatch")
+            .lang("Steam Input Hatch")
             .tooltips(Component.translatable("gtceu.machine.fluid_hatch.import.tooltip"),
                     Component.translatable("gtceu.machine.steam_bus.tooltip"),
                     Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(SteamFluidHatchPartMachine.getTankCapacity(16000, 0))))
@@ -59,7 +59,7 @@ public class EvoMultiParts {
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_fluid_hatch_output"), GTCEu.id("block/overlay/machine/overlay_pipe"), GTCEu.id("block/overlay/machine/overlay_pipe_out_emissive"))
             .themeId(GTGuiTheme.BRONZE.getId())
-            .langValue("Steam Output Hatch")
+            .lang("Steam Output Hatch")
             .tooltips(Component.translatable("gtceu.machine.fluid_hatch.export.tooltip"),
                     Component.translatable("gtceu.machine.steam_bus.tooltip"),
                     Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(SteamFluidHatchPartMachine.getTankCapacity(16000, 0))))

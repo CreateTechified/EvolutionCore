@@ -51,7 +51,7 @@ public class UpgradeMultiblocks {
                     .where('T', Predicates.blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
-            .langValue("Large Chemical Plant")
+            .lang("Large Chemical Plant")
             .tooltips(Component.translatable("evolutioncore.tooltip.large_chemical_plant").withStyle(ChatFormatting.GRAY))
             .register();
 
@@ -84,7 +84,7 @@ public class UpgradeMultiblocks {
                     .where('M', Predicates.abilities(PartAbility.MUFFLER).setExactLimit(1))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), GTCEu.id("block/multiblock/gcym/blast_alloy_smelter"))
-            .langValue("Fusion Alloying Chamber")
+            .lang("Fusion Alloying Chamber")
             .tooltips(Component.translatable("evolutioncore.tooltip.fusion_alloying_chamber").withStyle(ChatFormatting.WHITE))
             .register();
 }

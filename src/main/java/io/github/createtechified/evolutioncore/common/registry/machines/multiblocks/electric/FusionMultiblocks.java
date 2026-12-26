@@ -51,7 +51,7 @@ public class FusionMultiblocks {
     private static MachineEntry<MultiblockMachineDefinition> registerFusionReactor(String name, int tier, boolean inertial, String langName) {
         var builder = Reference.REGISTRATE.multiblock(name, holder -> new FusionReactorMachine(holder, tier))
                 .rotationState(RotationState.ALL)
-                .langValue(langName)
+                .lang(langName)
                 .recipeType(GTRecipeTypes.FUSION_RECIPES)
                 .tier(tier);
 

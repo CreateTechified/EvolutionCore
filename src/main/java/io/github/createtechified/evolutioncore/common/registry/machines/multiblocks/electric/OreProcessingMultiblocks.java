@@ -51,7 +51,7 @@ public class OreProcessingMultiblocks {
                     .where('B', Predicates.blocks(GTBlocks.STEEL_HULL.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("Electric Ore Factory")
+            .lang("Electric Ore Factory")
             .tooltips(Component.translatable("evolutioncore.tooltip.electric_ore_factory").withStyle(ChatFormatting.GRAY))
             .register();
 
@@ -84,7 +84,7 @@ public class OreProcessingMultiblocks {
                     .where('B', Predicates.blocks(EvoBlocks.SOLID_STAINLESS_STEEL_MACHINE_CASING.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("Ore Processing Factory")
+            .lang("Ore Processing Factory")
             .tooltips(Component.translatable("evolutioncore.tooltip.ore_processing_factory").withStyle(ChatFormatting.GRAY))
             .register();
 
@@ -118,7 +118,7 @@ public class OreProcessingMultiblocks {
                     .where('B', Predicates.blocks(EvoBlocks.SOLID_TUNGSTENSTEEL_MACHINE_CASING.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("Ore Processing Plant")
+            .lang("Ore Processing Plant")
             .tooltips(Component.translatable("evolutioncore.tooltip.ore_processing_plant").withStyle(ChatFormatting.GRAY))
             .register();
 
@@ -152,7 +152,7 @@ public class OreProcessingMultiblocks {
                     .where('B', Predicates.blocks(EvoBlocks.SOLID_NAQUADAH_ALLOY_MACHINE_CASING.get()))
                     .build())
             .workableCasingModel(EvolutionCoreMod.id("block/casings/naquadah_alloy/casing"), EvolutionCoreMod.id("block/machines/ore_processing_factory"))
-            .langValue("Bulk Ore Processing Plant")
+            .lang("Bulk Ore Processing Plant")
             .tooltips(Component.translatable("evolutioncore.tooltip.bulk_ore_processing_plant").withStyle(ChatFormatting.GRAY))
             .register();
 }
