@@ -8,7 +8,6 @@
   "mixins": [
     "gt.AbstractStructureHelperMixin",
     "gt.BaseMultiblockMixin",
-    "gt.FluidPipeBlockEntityMixin",
     "gt.GCYMMultiblockMixin",
     "gt.MachineConfigsMixin",
     "gt.PredicateContextAccessor"
