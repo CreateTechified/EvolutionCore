@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 import io.github.createtechified.evolutioncore.Reference;
 import io.github.createtechified.evolutioncore.common.data.machine.steam.SteamFluidHatchPartMachine;
 import io.github.createtechified.evolutioncore.common.data.machine.steam.SteamMufflerPartMachine;
@@ -33,7 +34,7 @@ public class EvoMultiParts {
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_steam_vent"))
             .lang("Steam Venting Hatch")
             .tooltips(Component.translatable("evolutioncore.tooltip.steam_vent"),
-                    Component.translatable("gtceu.machine.steam_bus.tooltip"),
+                    Component.translatable("machine.gtceu.steam_bus.tooltip"),
                     Component.translatable("evolutioncore.tooltip.steam_vent.warn").withStyle(ChatFormatting.RED))
             .allowCoverOnFront(false)
             .register();
@@ -46,9 +47,9 @@ public class EvoMultiParts {
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_fluid_hatch_input"), GTCEu.id("block/overlay/machine/overlay_pipe"), GTCEu.id("block/overlay/machine/overlay_pipe_in_emissive"))
             .themeId(GTGuiTheme.BRONZE.getId())
             .lang("Steam Input Hatch")
-            .tooltips(Component.translatable("gtceu.machine.fluid_hatch.import.tooltip"),
-                    Component.translatable("gtceu.machine.steam_bus.tooltip"),
-                    Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(SteamFluidHatchPartMachine.getTankCapacity(16000, 0))))
+            .tooltips(Component.translatable("machine.gtceu.fluid_hatch.import.tooltip"),
+                    Component.translatable("machine.gtceu.steam_bus.tooltip"))
+            .tooltips(GTCommonComponents.Tooltips.fluidStorageCapacity(SteamFluidHatchPartMachine.getTankCapacity(16000, 0)))
             .allowCoverOnFront(true)
             .register();
 
@@ -60,9 +61,9 @@ public class EvoMultiParts {
             .colorOverlaySteamHullModel(GTCEu.id("block/overlay/machine/overlay_fluid_hatch_output"), GTCEu.id("block/overlay/machine/overlay_pipe"), GTCEu.id("block/overlay/machine/overlay_pipe_out_emissive"))
             .themeId(GTGuiTheme.BRONZE.getId())
             .lang("Steam Output Hatch")
-            .tooltips(Component.translatable("gtceu.machine.fluid_hatch.export.tooltip"),
-                    Component.translatable("gtceu.machine.steam_bus.tooltip"),
-                    Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(SteamFluidHatchPartMachine.getTankCapacity(16000, 0))))
+            .tooltips(Component.translatable("machine.gtceu.fluid_hatch.import.tooltip"),
+                    Component.translatable("machine.gtceu.steam_bus.tooltip"))
+            .tooltips(GTCommonComponents.Tooltips.fluidStorageCapacity(SteamFluidHatchPartMachine.getTankCapacity(16000, 0)))
             .allowCoverOnFront(true)
             .register();
 }

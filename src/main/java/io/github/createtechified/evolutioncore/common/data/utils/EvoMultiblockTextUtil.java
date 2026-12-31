@@ -373,7 +373,7 @@ public class EvoMultiblockTextUtil {
                         .tooltip(r -> {
                             r.add(stack.getHoverName());
                             r.newLine();
-                            r.add(Text.str(formatFluids(stack.getAmount())));
+                            r.add(Text.str(FormattingUtil.formatBuckets(stack.getAmount())));
                         }));
     }
 
