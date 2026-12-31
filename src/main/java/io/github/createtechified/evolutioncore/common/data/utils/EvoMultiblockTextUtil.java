@@ -38,6 +38,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+@SuppressWarnings("unused")
 public class EvoMultiblockTextUtil {
     // LPSteamParallelMultiblockMachine
     public static TextWidget<?> addEnergyTierLine(LPSteamParallelMultiblockMachine rlMachine, PanelSyncManager syncManager) {
@@ -50,11 +51,11 @@ public class EvoMultiblockTextUtil {
         return Text.dynamic(() -> {
                     Component voltageName = Component.literal(GTValues.VNF[tier.getIntValue()]);
                     return Component.translatable(
-                            "gtceu.multiblock.max_recipe_tier",
+                            "gui.gtceu.machine.max_recipe_tier",
                             voltageName).withStyle(ChatFormatting.GRAY);
                 })
                 .asWidget()
-                .tooltip(new RichTooltip().add(Component.translatable("gtceu.multiblock.max_recipe_tier_hover")
+                .tooltip(new RichTooltip().add(Component.translatable("gui.gtceu.machine.max_recipe_tier_hover")
                         .withStyle(ChatFormatting.GRAY)))
                 .setEnabledIf(widget -> isFormed.getBoolValue());
     }
@@ -69,8 +70,8 @@ public class EvoMultiblockTextUtil {
 
         Reference.LOGGER.info("addEnergyUsageLine: maxEnergyUsage = {}, voltage = {}", maxEnergyUsage.getLongValue(), voltage.getLongValue());
         return GTMultiblockTextUtil.buildAmpVoltEutHoverLine(
-                () -> Component.translatable("gtceu.multiblock.general.max_power",
-                                GTMultiblockTextUtil.buildAmpVoltComponent(maxEnergyUsage, voltage))
+                () -> Component.translatable("gui.gtceu.machine.max_eut",
+                                GTMultiblockTextUtil.buildAmpVoltComponent(maxEnergyUsage, voltage), maxEnergyUsage.getLongValue())
                         .withStyle(ChatFormatting.GRAY),
                 GTMultiblockTextUtil.buildEutHoverTooltip(maxEnergyUsage, true),
                 ($ -> isFormed.getBoolValue()));
@@ -91,11 +92,11 @@ public class EvoMultiblockTextUtil {
 
         Supplier<Component> productionLine = () -> {
             if (isWaiting.getBoolValue() || isSuspend.getBoolValue()) {
-                return Component.translatable(("gtceu.multiblock.general.energy_consumption_waiting"),
+                return Component.translatable(("gui.gtceu.machine.energy_using_waiting"),
                                 GTMultiblockTextUtil.buildAmpVoltComponent(energyUsage, displayVoltage))
                         .withStyle(ChatFormatting.GRAY);
             } else {
-                return Component.translatable(("gtceu.multiblock.general.energy_consumption"),
+                return Component.translatable(("gui.gtceu.machine.energy_using"),
                                 GTMultiblockTextUtil.buildAmpVoltComponent(energyUsage, displayVoltage))
                         .withStyle(ChatFormatting.GRAY);
             }
@@ -117,11 +118,11 @@ public class EvoMultiblockTextUtil {
         return Text.dynamic(() -> {
                     Component voltageName = Component.literal(GTValues.VNF[tier.getIntValue()]);
                     return Component.translatable(
-                            "gtceu.multiblock.max_recipe_tier",
+                            "gui.gtceu.machine.max_recipe_tier",
                             voltageName).withStyle(ChatFormatting.GRAY);
                 })
                 .asWidget()
-                .tooltip(new RichTooltip().add(Component.translatable("gtceu.multiblock.max_recipe_tier_hover")
+                .tooltip(new RichTooltip().add(Component.translatable("gui.gtceu.machine.max_recipe_tier_hover")
                         .withStyle(ChatFormatting.GRAY)))
                 .setEnabledIf(widget -> isFormed.getBoolValue());
     }
@@ -135,8 +136,8 @@ public class EvoMultiblockTextUtil {
                 () -> new BooleanSyncValue(weMachine::isFormed));
 
         return GTMultiblockTextUtil.buildAmpVoltEutHoverLine(
-                () -> Component.translatable("gtceu.multiblock.general.max_power",
-                                GTMultiblockTextUtil.buildAmpVoltComponent(maxEnergyUsage, voltage))
+                () -> Component.translatable("gui.gtceu.machine.max_eut",
+                                GTMultiblockTextUtil.buildAmpVoltComponent(maxEnergyUsage, voltage), maxEnergyUsage.getLongValue())
                         .withStyle(ChatFormatting.GRAY),
                 GTMultiblockTextUtil.buildEutHoverTooltip(maxEnergyUsage, true),
                 ($ -> isFormed.getBoolValue()));
@@ -157,11 +158,11 @@ public class EvoMultiblockTextUtil {
 
         Supplier<Component> productionLine = () -> {
             if (isWaiting.getBoolValue() || isSuspend.getBoolValue()) {
-                return Component.translatable(("gtceu.multiblock.general.energy_consumption_waiting"),
+                return Component.translatable(("gui.gtceu.machine.energy_using_waiting"),
                                 GTMultiblockTextUtil.buildAmpVoltComponent(energyUsage, displayVoltage))
                         .withStyle(ChatFormatting.GRAY);
             } else {
-                return Component.translatable(("gtceu.multiblock.general.energy_consumption"),
+                return Component.translatable(("gui.gtceu.machine.energy_using"),
                                 GTMultiblockTextUtil.buildAmpVoltComponent(energyUsage, displayVoltage))
                         .withStyle(ChatFormatting.GRAY);
             }
@@ -310,7 +311,7 @@ public class EvoMultiblockTextUtil {
     public static Optional<Widget<?>> createItemLine(Content itemOutput, GTRecipe recipe) {
         int runs = recipe.getTotalRuns();
         ItemStack stack;
-        int count = 0;
+        int count;
         double countD = 1;
         if (itemOutput.content() instanceof IntProviderIngredient provider) {
             stack = provider.getMaxSizeStack();
@@ -343,7 +344,7 @@ public class EvoMultiblockTextUtil {
     public static Optional<Widget<?>> createFluidLine(Content fluidOutput, GTRecipe recipe) {
         int runs = recipe.getTotalRuns();
         FluidStack stack;
-        int amount = 0;
+        int amount;
         double amountD = 1;
         if (fluidOutput.content() instanceof IntProviderFluidIngredient provider) {
             stack = provider.getMaxSizeStack();

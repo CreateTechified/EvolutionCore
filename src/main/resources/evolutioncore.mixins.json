@@ -6,7 +6,7 @@
   "plugin": "io.github.createtechified.evolutioncore.mixin.EvolutionCoreMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "gt.AbstractStructureHelperMixin",
+    "gt.StructureHelperMixin",
     "gt.BaseMultiblockMixin",
     "gt.GCYMMultiblockMixin",
     "gt.MachineConfigsMixin",

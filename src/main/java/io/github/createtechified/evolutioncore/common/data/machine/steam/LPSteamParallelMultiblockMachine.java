@@ -14,11 +14,8 @@ import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ListWidget;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
-import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -35,7 +32,6 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.common.mui.GTMuiMachineUtil;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
 import com.gregtechceu.gtceu.common.mui.widgets.SteamDialWidget;
 import com.gregtechceu.gtceu.config.ConfigHolder;
@@ -99,7 +95,7 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
             }
         }
         if (steamEnergyHandlers.isEmpty()) {
-            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.steam.missing_steam_hatch")));
+            pState.setError(new PatternStringError(Component.translatable("multiblock.gtceu.pattern_error.steam.missing_steam_hatch")));
             invalidateStructure(substructureName);
         }
     }
@@ -201,7 +197,7 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
                 .child(GTGuiTextures.STEAM_DIAL_STEEL.asWidget()
                         .size(32, 32)
                         .tooltipAutoUpdate(true)
-                        .tooltipDynamic(r -> r.addLine(Component.translatable("gtceu.multiblock.steam.steam_stored",
+                        .tooltipDynamic(r -> r.addLine(Component.translatable("gui.gtceu.machine.steam.steam_stored",
                                 FormattingUtil.formatNumbers(steamAmount.getIntValue()),
                                 FormattingUtil.formatNumbers(steamCapacity.getIntValue())))))
                 .child(new SteamDialWidget(steamProgress)
@@ -214,7 +210,7 @@ public class LPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
                         .left(16)
                         .top(16)
                         .tooltipAutoUpdate(true)
-                        .tooltipDynamic(r -> r.addLine(Component.translatable("gtceu.multiblock.steam.steam_stored",
+                        .tooltipDynamic(r -> r.addLine(Component.translatable("gui.gtceu.machine.steam.steam_stored",
                                 FormattingUtil.formatNumbers(steamAmount.getIntValue()),
                                 FormattingUtil.formatNumbers(steamCapacity.getIntValue())))))
                 .leftRelOffset(0.0f, -36).top(4)

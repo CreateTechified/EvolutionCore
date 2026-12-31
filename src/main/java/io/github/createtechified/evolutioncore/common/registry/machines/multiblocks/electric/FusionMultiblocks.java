@@ -5,8 +5,8 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
@@ -75,7 +75,7 @@ public class FusionMultiblocks {
                 .register();
     }
 
-    private static IBlockPattern buildGtPattern(MultiblockMachineDefinition definition, int tier) {
+    private static StructurePattern buildGtPattern(MultiblockMachineDefinition definition, int tier) {
         var casing = Predicates.blocks(getCasingState(tier));
         var coil = Predicates.blocks(FUSION_COIL.get());
         var glass = Predicates.blocks(FUSION_GLASS.get()).or(casing);
@@ -107,7 +107,7 @@ public class FusionMultiblocks {
                 .build();
     }
 
-    private static IBlockPattern buildInertialPattern(MultiblockMachineDefinition definition, int tier) {
+    private static StructurePattern buildInertialPattern(MultiblockMachineDefinition definition, int tier) {
         var casing = Predicates.blocks(getCasingState(tier));
         var coil = Predicates.blocks(FUSION_COIL.get());
         var glass = Predicates.blocks(FUSION_GLASS.get()).or(casing);

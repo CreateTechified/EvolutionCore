@@ -95,7 +95,7 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
             }
         }
         if (steamEnergyHandlers.isEmpty()) {
-            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.steam.missing_steam_hatch")));
+            pState.setError(new PatternStringError(Component.translatable("multiblock.gtceu.pattern_error.steam.missing_steam_hatch")));
             invalidateStructure(substructureName);
         }
     }
@@ -198,7 +198,7 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
                 .child(GTGuiTextures.STEAM_DIAL_STEEL.asWidget()
                         .size(32, 32)
                         .tooltipAutoUpdate(true)
-                        .tooltipDynamic(r -> r.addLine(Component.translatable("gtceu.multiblock.steam.steam_stored",
+                        .tooltipDynamic(r -> r.addLine(Component.translatable("gui.gtceu.machine.steam.steam_stored",
                                 FormattingUtil.formatNumbers(steamAmount.getIntValue()),
                                 FormattingUtil.formatNumbers(steamCapacity.getIntValue())))))
                 .child(new SteamDialWidget(steamProgress)
@@ -211,7 +211,7 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
                         .left(16)
                         .top(16)
                         .tooltipAutoUpdate(true)
-                        .tooltipDynamic(r -> r.addLine(Component.translatable("gtceu.multiblock.steam.steam_stored",
+                        .tooltipDynamic(r -> r.addLine(Component.translatable("gui.gtceu.machine.steam.steam_stored",
                                 FormattingUtil.formatNumbers(steamAmount.getIntValue()),
                                 FormattingUtil.formatNumbers(steamCapacity.getIntValue())))))
                 .leftRelOffset(0.0f, -36).top(4)

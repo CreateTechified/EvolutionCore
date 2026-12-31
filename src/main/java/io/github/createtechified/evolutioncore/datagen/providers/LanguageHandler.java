@@ -1,19 +1,9 @@
 package io.github.createtechified.evolutioncore.datagen.providers;
 
-import brachy.modularui.utils.FormattingUtil;
-import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.tterrag.registrate.providers.RegistrateLangProvider;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 public class LanguageHandler {
     public static void init(RegistrateLangProvider provider) {
-        for (var recipeType : BuiltInRegistries.RECIPE_TYPE) {
-            if (recipeType instanceof GTRecipeTypeEntry gtRecipeType) {
-                provider.add(gtRecipeType.getRegisteredName(), FormattingUtil.toEnglishName(gtRecipeType.getRegisteredName()));
-            }
-        }
         provider.add("evolutioncore.multiblock.steam.steam_stored", "Steam: %s/%s mB");
         provider.add("evolutioncore.multiblock.progress", "Progress: %ss/%ss [%s%%]");
         provider.add("evolutioncore.multiblock.inputs", "Inputs:");
