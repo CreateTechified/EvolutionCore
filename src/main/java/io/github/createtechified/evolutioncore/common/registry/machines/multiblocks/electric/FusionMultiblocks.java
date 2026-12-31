@@ -22,6 +22,7 @@ import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.FUSION_COIL;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.FUSION_GLASS;
 
+@SuppressWarnings("unused")
 public class FusionMultiblocks {
     public static void init() {
         FusionReactorMachine.registerFusionTier(UHV, " (Inertial MKI)");

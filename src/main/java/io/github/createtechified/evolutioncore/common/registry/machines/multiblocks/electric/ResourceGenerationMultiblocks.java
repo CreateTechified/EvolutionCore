@@ -4,13 +4,13 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import io.github.createtechified.evolutioncore.Reference;
+import io.github.createtechified.evolutioncore.common.data.machine.electric.StandardElectricMB;
 import io.github.createtechified.evolutioncore.common.registry.EvoBlocks;
 import io.github.createtechified.evolutioncore.common.registry.recipes.EvoRecipeTypes;
 import net.minecraft.ChatFormatting;
@@ -19,11 +19,12 @@ import net.minecraft.world.level.block.Blocks;
 
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
+@SuppressWarnings("unused")
 public class ResourceGenerationMultiblocks {
     public static void init() {}
 
     public static final MachineEntry<MultiblockMachineDefinition> STEEL_GREENHOUSE = Reference.REGISTRATE
-            .multiblock("steel_greenhouse", WorkableElectricMultiblockMachine::new)
+            .multiblock("steel_greenhouse", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
             .recipeType(EvoRecipeTypes.STEEL_GREENHOUSE)

@@ -17,7 +17,7 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import io.github.createtechified.evolutioncore.EvolutionCoreMod;
 import io.github.createtechified.evolutioncore.Reference;
-import io.github.createtechified.evolutioncore.common.data.machine.steam.HPSteamParallelMultiblockMachine;
+import io.github.createtechified.evolutioncore.common.data.machine.steam.HPSteamMB;
 import io.github.createtechified.evolutioncore.common.registry.EvoBlocks;
 import io.github.createtechified.evolutioncore.common.registry.machines.EvoMultiParts;
 import io.github.createtechified.evolutioncore.common.registry.recipes.EvoRecipeTypes;
@@ -35,10 +35,10 @@ public class SteamMultiblocksHP {
     public static void init() {}
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_ALLOY_KILN = Reference.REGISTRATE
-            .multiblock("hp_steam_alloy_kiln", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_alloy_kiln", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFF ", " MMM ", " MMM ", " MMM ", "  M  ", "     ", "     ")
@@ -65,11 +65,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_GRINDER = Reference.REGISTRATE
-            .multiblock("hp_steam_grinder", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_grinder", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .addOutputLimit(ItemRecipeCapability.CAP, 1)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("WBBBW", "WBVBW", "WBBBW")
@@ -95,11 +95,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_OVEN = Reference.REGISTRATE
-            .multiblock("hp_steam_oven", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_oven", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(GTRecipeTypes.FURNACE_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFF ", " W W ", " HHH ", "     ")
                     .slice("FBBBF", "WBBBW", "HBBBH", " VQV ")
@@ -126,11 +126,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_SEPARATOR = Reference.REGISTRATE
-            .multiblock("hp_steam_separator", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_separator", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(GTRecipeTypes.CENTRIFUGE_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" WFFFFFFFFFFFW ", " WBBBW   WBBBW ", " WBGBW   WBGBW ", " WBGBW   WBGBW ", " WBGBW   WBGBW ", " WBBBW   WBBBW ", "  BBBW   WBBB  ", "               ", "               ")
                     .slice("WFBBBBBBBBBBBFW", "WBJ#JBBBBBJ JBW", "WB###BBGBB###BW", "WB###BBGBB###BW", "WB###BBGBB   BW", "WB###BBBBB###BW", " BBBBB   BBBBB ", "  WBW     WBW  ", "               ")
@@ -159,11 +159,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_PURIFIER = Reference.REGISTRATE
-            .multiblock("hp_steam_purifier", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_purifier", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(GTRecipeTypes.ORE_WASHER_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("  BBBBB  ", "  WGGGW  ", "  WGGGW  ", "  BBBBB  ", "         ", "         ")
                     .slice(" BBBBBBB ", " WGSSSGW ", " WG###GW ", " BBGGGBB ", "         ", "         ")
@@ -197,11 +197,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_IMPACT_FORGE = Reference.REGISTRATE
-            .multiblock("hp_steam_impact_forge", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_impact_forge", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(GTRecipeTypes.FORGE_HAMMER_RECIPES)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFFFF ", "  BVB  ", "       ", "       ", "       ", "       ")
                     .slice("FBBBBBF", " B#S#B ", "   S   ", "   S   ", "   S   ", "       ")
@@ -230,11 +230,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_BLAST_FURNACE = Reference.REGISTRATE
-            .multiblock("hp_steam_blast_furnace", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_blast_furnace", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(EvoRecipeTypes.STEAM_BLAST_FURNACE)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("    WFFFW    ", "    WBBBW    ", "    WBBBW    ", "     BBB     ", "      B      ", "             ")
                     .slice("WFW FBBBF WFW", "WSW B###B WSW", "WBW B###B WBW", " B  B###B  B ", "     B#B     ", "     BBB     ")
@@ -259,11 +259,11 @@ public class SteamMultiblocksHP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> HP_STEAM_ORE_FACTORY = Reference.REGISTRATE
-            .multiblock("hp_steam_ore_factory", HPSteamParallelMultiblockMachine::new)
+            .multiblock("hp_steam_ore_factory", HPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.HP_STEAM_MACHINE_CASING)
             .recipeType(EvoRecipeTypes.STEAM_ORE_FACTORY)
-            .recipeModifier(HPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(HPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("  FFF  ", "  CCC  ", "  CVC  ", "  CVC  ", "  CVC  ", "  CCC  ", "       ", "       ", "       ", "       ")
                     .slice(" FCCCF ", " CGGGC ", " V###V ", " V###V ", " C###C ", " C###C ", " CCVCC ", "  CCC  ", "       ", "       ")

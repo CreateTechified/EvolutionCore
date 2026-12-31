@@ -30,17 +30,17 @@ import java.util.List;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class FixedHeatingCoilElectricMultiblock extends WorkableElectricMultiblockMachine {
+public class CoiledElectricMB extends StandardElectricMB {
     private ICoilType coilType = CoilBlock.CoilType.CUPRONICKEL;
 
     @SyncToClient
     @Getter
     private ResourceLocation coilTexture = CoilBlock.CoilType.CUPRONICKEL.getTexture();
 
-    public FixedHeatingCoilElectricMultiblock(BlockEntityCreationInfo info, RecipeLogic recipeLogic) {
+    public CoiledElectricMB(BlockEntityCreationInfo info, RecipeLogic recipeLogic) {
         super(info, recipeLogic);
     }
-    public FixedHeatingCoilElectricMultiblock(BlockEntityCreationInfo info) {
+    public CoiledElectricMB(BlockEntityCreationInfo info) {
         super(info);
     }
 
@@ -81,14 +81,7 @@ public class FixedHeatingCoilElectricMultiblock extends WorkableElectricMultiblo
     @Override
     public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
         List<IWidget> widgets = new ArrayList<>();
-        //widgets.add(GTMultiblockTextUtil.addEnergyTierLine(this, syncManager));
-        widgets.add(GTMultiblockTextUtil.addEnergyUsageExactLine(this, syncManager));
-        widgets.add(GTMultiblockTextUtil.addUnformedWarning(this, syncManager));
-        widgets.add(GTMultiblockTextUtil.addWorkingStatusLine(this, syncManager));
-        widgets.addAll(GTMultiblockTextUtil.addRecipeFailReasonLines(this, syncManager));
-        widgets.add(EvoMultiblockTextUtil.addProgressLine(this, syncManager));
-        widgets.add(EvoMultiblockTextUtil.addInputLines(this, syncManager));
-        widgets.add(EvoMultiblockTextUtil.addOutputLines(this, syncManager));
+        widgets.addAll(super.getWidgetsForDisplay(syncManager));
         return widgets;
     }
 
