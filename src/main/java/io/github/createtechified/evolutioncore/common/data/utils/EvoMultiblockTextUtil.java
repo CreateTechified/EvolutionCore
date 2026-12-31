@@ -1,5 +1,7 @@
 package io.github.createtechified.evolutioncore.common.data.utils;
 
+import appeng.util.ReadableNumberConverter;
+import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.drawable.FluidDrawable;
 import brachy.modularui.drawable.ItemDrawable;
@@ -26,9 +28,10 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderFluidIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IntProviderIngredient;
 import com.gregtechceu.gtceu.common.mui.GTByteBufAdapters;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import io.github.createtechified.evolutioncore.Reference;
-import io.github.createtechified.evolutioncore.common.data.machine.steam.HPSteamParallelMultiblockMachine;
-import io.github.createtechified.evolutioncore.common.data.machine.steam.LPSteamParallelMultiblockMachine;
+import io.github.createtechified.evolutioncore.common.data.machine.steam.HPSteamMB;
+import io.github.createtechified.evolutioncore.common.data.machine.steam.LPSteamMB;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -41,7 +44,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("unused")
 public class EvoMultiblockTextUtil {
     // LPSteamParallelMultiblockMachine
-    public static TextWidget<?> addEnergyTierLine(LPSteamParallelMultiblockMachine rlMachine, PanelSyncManager syncManager) {
+    public static TextWidget<?> addEnergyTierLine(LPSteamMB rlMachine, PanelSyncManager syncManager) {
         BooleanSyncValue isFormed = syncManager.getOrCreateSyncHandler("isFormed", BooleanSyncValue.class,
                 () -> new BooleanSyncValue(rlMachine::isFormed));
 
@@ -59,7 +62,7 @@ public class EvoMultiblockTextUtil {
                         .withStyle(ChatFormatting.GRAY)))
                 .setEnabledIf(widget -> isFormed.getBoolValue());
     }
-    public static Flow addEnergyUsageLine(LPSteamParallelMultiblockMachine weMachine, PanelSyncManager syncManager) {
+    public static Flow addEnergyUsageLine(LPSteamMB weMachine, PanelSyncManager syncManager) {
         LongSyncValue maxEnergyUsage = syncManager.getOrCreateSyncHandler("maxEnergyUsage", LongSyncValue.class,
                 () -> new LongSyncValue(() -> GTValues.V[weMachine.getRecipeTier()]));
         LongSyncValue voltage = syncManager.getOrCreateSyncHandler("machineVoltage", LongSyncValue.class,
@@ -76,7 +79,7 @@ public class EvoMultiblockTextUtil {
                 GTMultiblockTextUtil.buildEutHoverTooltip(maxEnergyUsage, true),
                 ($ -> isFormed.getBoolValue()));
     }
-    public static Flow addEnergyUsageExactLine(LPSteamParallelMultiblockMachine weMachine, PanelSyncManager syncManager) {
+    public static Flow addEnergyUsageExactLine(LPSteamMB weMachine, PanelSyncManager syncManager) {
         BooleanSyncValue isFormed = syncManager.getOrCreateSyncHandler("isFormed", BooleanSyncValue.class,
                 () -> new BooleanSyncValue(weMachine::isFormed));
         BooleanSyncValue isActive = syncManager.getOrCreateSyncHandler("isActive", BooleanSyncValue.class,
@@ -108,7 +111,7 @@ public class EvoMultiblockTextUtil {
                 (flow -> isFormed.getBoolValue() && isActive.getBoolValue()));
     }
     // HPSteamParallelMultiblockMachine
-    public static TextWidget<?> addEnergyTierLine(HPSteamParallelMultiblockMachine rlMachine, PanelSyncManager syncManager) {
+    public static TextWidget<?> addEnergyTierLine(HPSteamMB rlMachine, PanelSyncManager syncManager) {
         BooleanSyncValue isFormed = syncManager.getOrCreateSyncHandler("isFormed", BooleanSyncValue.class,
                 () -> new BooleanSyncValue(rlMachine::isFormed));
 
@@ -126,7 +129,7 @@ public class EvoMultiblockTextUtil {
                         .withStyle(ChatFormatting.GRAY)))
                 .setEnabledIf(widget -> isFormed.getBoolValue());
     }
-    public static Flow addEnergyUsageLine(HPSteamParallelMultiblockMachine weMachine, PanelSyncManager syncManager) {
+    public static Flow addEnergyUsageLine(HPSteamMB weMachine, PanelSyncManager syncManager) {
         LongSyncValue maxEnergyUsage = syncManager.getOrCreateSyncHandler("maxEnergyUsage", LongSyncValue.class,
                 () -> new LongSyncValue(() -> GTValues.V[weMachine.getRecipeTier()]));
         LongSyncValue voltage = syncManager.getOrCreateSyncHandler("machineVoltage", LongSyncValue.class,
@@ -142,7 +145,7 @@ public class EvoMultiblockTextUtil {
                 GTMultiblockTextUtil.buildEutHoverTooltip(maxEnergyUsage, true),
                 ($ -> isFormed.getBoolValue()));
     }
-    public static Flow addEnergyUsageExactLine(HPSteamParallelMultiblockMachine weMachine, PanelSyncManager syncManager) {
+    public static Flow addEnergyUsageExactLine(HPSteamMB weMachine, PanelSyncManager syncManager) {
         BooleanSyncValue isFormed = syncManager.getOrCreateSyncHandler("isFormed", BooleanSyncValue.class,
                 () -> new BooleanSyncValue(weMachine::isFormed));
         BooleanSyncValue isActive = syncManager.getOrCreateSyncHandler("isActive", BooleanSyncValue.class,
@@ -228,7 +231,7 @@ public class EvoMultiblockTextUtil {
                             .crossAxisAlignment(Alignment.CrossAxis.START);
                     GTRecipe recipe = recipeSyncHandler.getValue();
                     if (recipe == null) return list;
-                    var inputs = Flow.row().coverChildrenHeight().childPadding(2).child(Text.lang("evolutioncore.multiblock.inputs").withStyle(ChatFormatting.GRAY).asWidget());
+                    var inputs = Flow.row().coverChildren().childPadding(2).child(Text.lang("evolutioncore.multiblock.inputs").withStyle(ChatFormatting.GRAY).asWidget());
 
                     for (var input : recipe.getInputContents(ItemRecipeCapability.CAP)) {
                         var widget = createItemLine(input, recipe);
@@ -282,7 +285,7 @@ public class EvoMultiblockTextUtil {
                             .crossAxisAlignment(Alignment.CrossAxis.START);
                     GTRecipe recipe = recipeSyncHandler.getValue();
                     if (recipe == null) return list;
-                    var outputs = Flow.row().coverChildrenHeight().childPadding(2).child(Text.lang("evolutioncore.multiblock.outputs").withStyle(ChatFormatting.GRAY).asWidget());
+                    var outputs = Flow.row().coverChildren().childPadding(2).child(Text.lang("evolutioncore.multiblock.outputs").withStyle(ChatFormatting.GRAY).asWidget());
 
                     for (var output : recipe.getOutputContents(ItemRecipeCapability.CAP)) {
                         var widget = createItemLine(output, recipe);
@@ -330,15 +333,13 @@ public class EvoMultiblockTextUtil {
             }
         }
         count = Math.max(1, (int) Math.round(countD));
-        stack.setCount(count);
+        stack.setCount(1);
 
         return Optional.of(
-                Flow.row()
-                        .coverChildrenHeight()
-                        .childPadding(2)
-                        .child(new ItemDrawable(stack).asWidget()
-                                .size(14)
-                                .tooltip(r -> r.addFromItem(stack))));
+                new ItemDrawable(stack).asWidget()
+                        .size(14)
+                        .overlay(countOverlay(formatItems(count)))
+                        .tooltip(r -> r.addFromItem(stack)));
     }
 
     public static Optional<Widget<?>> createFluidLine(Content fluidOutput, GTRecipe recipe) {
@@ -366,11 +367,34 @@ public class EvoMultiblockTextUtil {
         stack.setAmount(amount);
 
         return Optional.of(
-                Flow.row()
-                        .coverChildrenHeight()
-                        .childPadding(2)
-                        .child(new FluidDrawable(stack).asWidget()
-                                .size(14)
-                                .tooltip(r -> r.add(stack.getHoverName()))));
+                new FluidDrawable(stack).asWidget()
+                        .size(14)
+                        .overlay(countOverlay(formatFluids(amount)))
+                        .tooltip(r -> {
+                            r.add(stack.getHoverName());
+                            r.newLine();
+                            r.add(Text.str(formatFluids(stack.getAmount())));
+                        }));
     }
+
+    private static IDrawable countOverlay(String label) {
+        var text = Text.str(label)
+                .alignment(Alignment.BottomRight)
+                .scale(0.5f)
+                .shadow(true);
+
+        return (context, x, y, width, height, theme) -> {
+            var pose = context.getGraphics().pose();
+            pose.pushPose();
+            pose.translate(0, 0, 200);
+            text.withStyle(ChatFormatting.WHITE).draw(context, x, y, width, height, theme);
+            pose.popPose();
+        };
+    }
+    private static String formatFluids(long mB) {
+        return FormattingUtil.formatNumberReadable(mB, true, FormattingUtil.DECIMAL_FORMAT_0F, "B");
+    } // ^ | Might look a bit ass at times... oh well.
+    private static String formatItems(long count) {
+        return ReadableNumberConverter.format(count, 4);
+    } // ^ | Yes, this uses an AE2 class. I'm lazy, deal with it.
 }

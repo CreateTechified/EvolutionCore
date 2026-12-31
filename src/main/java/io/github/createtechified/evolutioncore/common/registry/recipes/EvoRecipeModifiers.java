@@ -3,7 +3,6 @@ package io.github.createtechified.evolutioncore.common.registry.recipes;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
@@ -12,8 +11,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
-import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import io.github.createtechified.evolutioncore.common.data.machine.electric.FixedHeatingCoilElectricMultiblock;
+import io.github.createtechified.evolutioncore.common.data.machine.electric.CoiledElectricMB;
 import io.github.createtechified.evolutioncore.common.data.machine.primitive.FueledPrimitiveMultiblockBase;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -32,8 +30,8 @@ public class EvoRecipeModifiers {
     }
 
     public static @NotNull ModifierFunction crackerOverclock(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
-        if (!(machine instanceof FixedHeatingCoilElectricMultiblock coilMachine)) {
-            return RecipeModifier.nullWrongType(FixedHeatingCoilElectricMultiblock.class, machine);
+        if (!(machine instanceof CoiledElectricMB coilMachine)) {
+            return RecipeModifier.nullWrongType(CoiledElectricMB.class, machine);
         }
         if (RecipeHelper.getRecipeEUtTier(recipe) > coilMachine.getTier()) return ModifierFunction.NULL;
 
@@ -49,8 +47,8 @@ public class EvoRecipeModifiers {
     }
 
     public static @NotNull ModifierFunction ebfOverclock(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
-        if (!(machine instanceof FixedHeatingCoilElectricMultiblock coilMachine)) {
-            return RecipeModifier.nullWrongType(FixedHeatingCoilElectricMultiblock.class, machine);
+        if (!(machine instanceof CoiledElectricMB coilMachine)) {
+            return RecipeModifier.nullWrongType(CoiledElectricMB.class, machine);
         }
 
         int blastFurnaceTemperature = coilMachine.getCoilType().getCoilTemperature() +
@@ -76,8 +74,8 @@ public class EvoRecipeModifiers {
 
     public static @NotNull ModifierFunction pyrolyseOvenOverclock(@NotNull MetaMachine machine,
                                                                   @NotNull GTRecipe recipe) {
-        if (!(machine instanceof FixedHeatingCoilElectricMultiblock coilMachine)) {
-            return RecipeModifier.nullWrongType(FixedHeatingCoilElectricMultiblock.class, machine);
+        if (!(machine instanceof CoiledElectricMB coilMachine)) {
+            return RecipeModifier.nullWrongType(CoiledElectricMB.class, machine);
         }
         if (RecipeHelper.getRecipeEUtTier(recipe) > coilMachine.getTier()) return ModifierFunction.NULL;
 
@@ -93,8 +91,8 @@ public class EvoRecipeModifiers {
 
     public static @NotNull ModifierFunction multiSmelterParallel(@NotNull MetaMachine machine,
                                                                  @NotNull GTRecipe recipe) {
-        if (!(machine instanceof FixedHeatingCoilElectricMultiblock coilMachine)) {
-            return RecipeModifier.nullWrongType(FixedHeatingCoilElectricMultiblock.class, machine);
+        if (!(machine instanceof CoiledElectricMB coilMachine)) {
+            return RecipeModifier.nullWrongType(CoiledElectricMB.class, machine);
         }
 
         int maxParallel = 32 * coilMachine.getCoilType().getLevel();

@@ -26,7 +26,7 @@ public class SteamMufflerPartMachine extends MultiblockPartMachine {
     @Override
     public void addedToController(@NotNull MultiblockControllerMachine controller, @NotNull String substructureName) {
         super.addedToController(controller, substructureName);
-        exhaustVentTrait.setVentingDamageAmount((controller instanceof HPSteamParallelMultiblockMachine) ? 12F : 6F);
+        exhaustVentTrait.setVentingDamageAmount((controller instanceof HPSteamMB) ? 12F : 6F);
         exhaustVentTrait.setVentingDirection(getFrontFacing());
     }
 

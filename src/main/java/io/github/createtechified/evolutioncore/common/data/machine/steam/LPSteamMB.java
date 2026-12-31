@@ -45,7 +45,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine implements IMuiMachine {
+public class LPSteamMB extends WorkableMultiblockMachine implements IMuiMachine {
 
     @Getter
     @Setter
@@ -58,13 +58,13 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
 
     public static final double CONVERSION_RATE = 2.0;
 
-    public HPSteamParallelMultiblockMachine(BlockEntityCreationInfo info, int maxParallels) {
+    public LPSteamMB(BlockEntityCreationInfo info, int maxParallels) {
         super(info);
         this.maxParallels = maxParallels;
     }
 
-    public HPSteamParallelMultiblockMachine(BlockEntityCreationInfo info) {
-        this(info, ConfigHolder.INSTANCE.machines.steamMultiParallelAmount * 4);
+    public LPSteamMB(BlockEntityCreationInfo info) {
+        this(info, ConfigHolder.INSTANCE.machines.steamMultiParallelAmount);
     }
 
     @Override
@@ -105,8 +105,8 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
     }
 
     public static ModifierFunction recipeModifier(MetaMachine machine, GTRecipe recipe) {
-        if (!(machine instanceof HPSteamParallelMultiblockMachine steamMachine)) {
-            return RecipeModifier.nullWrongType(HPSteamParallelMultiblockMachine.class, machine);
+        if (!(machine instanceof LPSteamMB steamMachine)) {
+            return RecipeModifier.nullWrongType(LPSteamMB.class, machine);
         }
         if (RecipeHelper.getRecipeEUtTier(recipe) > steamMachine.recipeTier) return ModifierFunction.NULL;
 
@@ -116,7 +116,7 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
         return ModifierFunction.builder()
                 .inputModifier(ContentModifier.multiplier(parallelAmount))
                 .outputModifier(ContentModifier.multiplier(parallelAmount))
-                .durationMultiplier(1.5)
+                .durationMultiplier(3)
                 .eutMultiplier(eutMultiplier)
                 .parallels(parallelAmount)
                 .build();
@@ -160,8 +160,7 @@ public class HPSteamParallelMultiblockMachine extends WorkableMultiblockMachine 
     }
 
     @Override
-    public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
-                            UISettings settings) {
+    public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
         mainWidget.size(170, 114).background(GTGuiTextures.DISPLAY_STEEL);
         IntSyncValue steamAmount = syncManager.getOrCreateSyncHandler("steamAmount", IntSyncValue.class,
                 () -> new IntSyncValue(this::getTotalSteamAmount));

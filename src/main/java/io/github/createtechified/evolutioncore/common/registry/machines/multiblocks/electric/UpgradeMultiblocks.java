@@ -4,14 +4,14 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.*;
 import io.github.createtechified.evolutioncore.Reference;
-import io.github.createtechified.evolutioncore.common.data.machine.electric.FixedHeatingCoilElectricMultiblock;
+import io.github.createtechified.evolutioncore.common.data.machine.electric.CoiledElectricMB;
+import io.github.createtechified.evolutioncore.common.data.machine.electric.StandardElectricMB;
 import io.github.createtechified.evolutioncore.common.registry.EvoBlocks;
 import io.github.createtechified.evolutioncore.common.registry.recipes.EvoRecipeTypes;
 import net.minecraft.ChatFormatting;
@@ -19,11 +19,12 @@ import net.minecraft.network.chat.Component;
 
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
+@SuppressWarnings("unused")
 public class UpgradeMultiblocks {
     public static void init() {}
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_CHEMICAL_PLANT = Reference.REGISTRATE
-            .multiblock("large_chemical_plant", WorkableElectricMultiblockMachine::new)
+            .multiblock("large_chemical_plant", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING)
             .recipeTypes(GTRecipeTypes.CHEMICAL_RECIPES, GTRecipeTypes.LARGE_CHEMICAL_RECIPES, EvoRecipeTypes.LARGE_CHEMICAL_PLANT, EvoRecipeTypes.CHEMICAL_LINE_REDUCTION)
@@ -56,7 +57,7 @@ public class UpgradeMultiblocks {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> FUSION_ALLOYING_CHAMBER = Reference.REGISTRATE
-            .multiblock("fusion_alloying_chamber", FixedHeatingCoilElectricMultiblock::new)
+            .multiblock("fusion_alloying_chamber", CoiledElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING)
             .recipeType(GCYMRecipeTypes.ALLOY_BLAST_RECIPES)

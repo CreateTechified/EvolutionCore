@@ -17,7 +17,7 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import io.github.createtechified.evolutioncore.EvolutionCoreMod;
 import io.github.createtechified.evolutioncore.Reference;
-import io.github.createtechified.evolutioncore.common.data.machine.steam.LPSteamParallelMultiblockMachine;
+import io.github.createtechified.evolutioncore.common.data.machine.steam.LPSteamMB;
 import io.github.createtechified.evolutioncore.common.registry.machines.EvoMultiParts;
 import io.github.createtechified.evolutioncore.common.registry.recipes.EvoRecipeTypes;
 import io.github.createtechified.evolutioncore.common.registry.utils.GeneralHelpers;
@@ -34,10 +34,10 @@ public class SteamMultiblocksLP {
     public static void init() {}
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_ALLOY_KILN = Reference.REGISTRATE
-            .multiblock("lp_steam_alloy_kiln", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_alloy_kiln", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFF ", " MMM ", " MMM ", " MMM ", "  M  ", "     ", "     ")
@@ -64,11 +64,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_GRINDER = Reference.REGISTRATE
-            .multiblock("lp_steam_grinder", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_grinder", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .addOutputLimit(ItemRecipeCapability.CAP, 1)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("WBBBW", "WBVBW", "WBBBW")
@@ -94,11 +94,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_OVEN = Reference.REGISTRATE
-            .multiblock("lp_steam_oven", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_oven", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(GTRecipeTypes.FURNACE_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFF ", " W W ", " HHH ", "     ")
                     .slice("FBBBF", "WBBBW", "HBBBH", " VQV ")
@@ -125,11 +125,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_SEPARATOR = Reference.REGISTRATE
-            .multiblock("lp_steam_separator", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_separator", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(GTRecipeTypes.CENTRIFUGE_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" WFFFFFFFFFFFW ", " WBBBW   WBBBW ", " WBGBW   WBGBW ", " WBGBW   WBGBW ", " WBGBW   WBGBW ", " WBBBW   WBBBW ", "  BBBW   WBBB  ", "               ", "               ")
                     .slice("WFBBBBBBBBBBBFW", "WBJ#JBBBBBJ JBW", "WB###BBGBB###BW", "WB###BBGBB###BW", "WB###BBGBB   BW", "WB###BBBBB###BW", " BBBBB   BBBBB ", "  WBW     WBW  ", "               ")
@@ -158,11 +158,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_PURIFIER = Reference.REGISTRATE
-            .multiblock("lp_steam_purifier", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_purifier", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(GTRecipeTypes.ORE_WASHER_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("  BBBBB  ", "  WGGGW  ", "  WGGGW  ", "  BBBBB  ", "         ", "         ")
                     .slice(" BBBBBBB ", " WGSSSGW ", " WG###GW ", " BBGGGBB ", "         ", "         ")
@@ -196,11 +196,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_IMPACT_FORGE = Reference.REGISTRATE
-            .multiblock("lp_steam_impact_forge", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_impact_forge", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(GTRecipeTypes.FORGE_HAMMER_RECIPES)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice(" FFFFF ", "  BVB  ", "       ", "       ", "       ", "       ")
                     .slice("FBBBBBF", " B#S#B ", "   S   ", "   S   ", "   S   ", "       ")
@@ -229,11 +229,11 @@ public class SteamMultiblocksLP {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> LP_STEAM_ORE_FACTORY = Reference.REGISTRATE
-            .multiblock("lp_steam_ore_factory", LPSteamParallelMultiblockMachine::new)
+            .multiblock("lp_steam_ore_factory", LPSteamMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .recipeType(EvoRecipeTypes.STEAM_ORE_FACTORY)
-            .recipeModifier(LPSteamParallelMultiblockMachine::recipeModifier, true)
+            .recipeModifier(LPSteamMB::recipeModifier, true)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("  FFF  ", "  CCC  ", "  CVC  ", "  CVC  ", "  CVC  ", "  CCC  ", "       ", "       ", "       ", "       ")
                     .slice(" FCCCF ", " CGGGC ", " V###V ", " V###V ", " C###C ", " C###C ", " CCVCC ", "  CCC  ", "       ", "       ")

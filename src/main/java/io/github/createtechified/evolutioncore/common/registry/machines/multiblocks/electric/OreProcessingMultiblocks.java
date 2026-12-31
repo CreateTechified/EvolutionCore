@@ -4,7 +4,6 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
@@ -13,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import io.github.createtechified.evolutioncore.EvolutionCoreMod;
 import io.github.createtechified.evolutioncore.Reference;
+import io.github.createtechified.evolutioncore.common.data.machine.electric.StandardElectricMB;
 import io.github.createtechified.evolutioncore.common.registry.EvoBlocks;
 import io.github.createtechified.evolutioncore.common.registry.recipes.EvoRecipeTypes;
 import net.minecraft.ChatFormatting;
@@ -20,11 +20,12 @@ import net.minecraft.network.chat.Component;
 
 import static com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.*;
 
+@SuppressWarnings("unused")
 public class OreProcessingMultiblocks {
     public static void init() {}
 
     public static final MachineEntry<MultiblockMachineDefinition> ELECTRIC_ORE_FACTORY = Reference.REGISTRATE
-            .multiblock("electric_ore_factory", WorkableElectricMultiblockMachine::new)
+            .multiblock("electric_ore_factory", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
             .recipeType(EvoRecipeTypes.ELECTRIC_ORE_FACTORY)
@@ -56,7 +57,7 @@ public class OreProcessingMultiblocks {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ORE_PROCESSING_FACTORY = Reference.REGISTRATE
-            .multiblock("ore_processing_factory", WorkableElectricMultiblockMachine::new)
+            .multiblock("ore_processing_factory", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
             .recipeType(EvoRecipeTypes.ELECTRIC_ORE_FACTORY)
@@ -89,7 +90,7 @@ public class OreProcessingMultiblocks {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> ORE_PROCESSING_PLANT = Reference.REGISTRATE
-            .multiblock("ore_processing_plant", WorkableElectricMultiblockMachine::new)
+            .multiblock("ore_processing_plant", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
             .recipeType(EvoRecipeTypes.ORE_PROCESSING_PLANT)
@@ -123,7 +124,7 @@ public class OreProcessingMultiblocks {
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BULK_ORE_PROCESSING_PLANT = Reference.REGISTRATE
-            .multiblock("bulk_ore_processing_plant", WorkableElectricMultiblockMachine::new)
+            .multiblock("bulk_ore_processing_plant", StandardElectricMB::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(EvoBlocks.NAQUADAH_ALLOY_MACHINE_CASING)
             .recipeType(EvoRecipeTypes.BULK_ORE_PROCESSING_PLANT)
