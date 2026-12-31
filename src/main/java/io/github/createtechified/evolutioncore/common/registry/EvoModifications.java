@@ -1,9 +1,11 @@
 package io.github.createtechified.evolutioncore.common.registry;
 
+import com.gregtechceu.gtceu.api.data.chemical.material.ItemMaterialData;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.IngotProperty;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 public class EvoModifications {
@@ -50,5 +52,6 @@ public class EvoModifications {
 
         GTMaterials.Netherite.get().setFormula("Nr");
         EvoMaterials.QuantumInfusion.get().setFormula("⚛");
+        ItemMaterialData.registerMaterialEntry(EvoItems.FIRECLAY_BALL, TagPrefix.ingot, GTMaterials.Fireclay);
     }
 }

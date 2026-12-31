@@ -16,6 +16,7 @@ Overly complicated and mildly cluttered addon for GregTechCEu Modern.
 ### Credits, Contributors, more.
 - wrldmap - development
 - pineapple - textures, development.
+- TerraFirmaCraft - inspiration, Fireclay Ball texture. | EUPLv1.2
 - GTNH, GTNL, TwistSpace, and others - inspiration (steam age).
 - GTCEuModern & various addon devs - resources for addon development.
 - There are probably more that I'm missing here...

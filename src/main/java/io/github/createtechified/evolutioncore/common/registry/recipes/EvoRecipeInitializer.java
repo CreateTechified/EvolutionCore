@@ -4,8 +4,11 @@ import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import io.github.createtechified.evolutioncore.EvolutionCoreMod;
 import io.github.createtechified.evolutioncore.common.registry.EvoItems;
+import io.github.createtechified.evolutioncore.common.registry.recipes.progression.PreSteamRecipes;
+import io.github.createtechified.evolutioncore.common.registry.recipes.progression.SteamULVRecipes;
 import io.github.createtechified.evolutioncore.common.registry.utils.RecipeConstructors;
 import net.minecraft.data.recipes.RecipeOutput;
 
@@ -25,6 +28,8 @@ import static io.github.createtechified.evolutioncore.common.registry.recipes.Ev
 public class EvoRecipeInitializer {
     public static void init(RecipeOutput c) {
         // Classes
+        PreSteamRecipes.init(c);
+        SteamULVRecipes.init(c);
         MultiblockCasingAdditionals.init(c);
         ResourceGenerationRecipes.init(c);
         MachineShapedRecipes.init(c);

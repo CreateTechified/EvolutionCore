@@ -23,7 +23,9 @@ public class EvoItems {
     public static ItemEntry<Item> NEURALIUM_INFUSED_BOULE = constructItem("quantum_infused_neuralium_boule", EvolutionCoreMod.id("item/quantum_infused_neuralium_boule"), Item::new, b-> b.lang("Quantum-Infused Neuralium-doped Monocrystalline Silicon Boule"));
     public static ItemEntry<Item> NEURALIUM_INFUSED_WAFER = constructItem("quantum_infused_neuralium_wafer", EvolutionCoreMod.id("item/quantum_infused_neuralium_wafer"), Item::new, b-> b.lang("Quantum-Infused Neuralium-doped Wafer"));
     public static ItemEntry<Item> STEM_CELL_INFUSED = constructItem("quantum_infused_stem_cells", EvolutionCoreMod.id("item/quantum_infused_stem_cell"), Item::new, b-> b.lang("Quantum-Infused Stem Cells"));
-    // Vacuum Tube Parts (ULV/Steam)
+    // Pre-Steam Progression
+    public static ItemEntry<Item> FIRECLAY_BALL = constructBasicItem("fireclay_ball", EvolutionCoreMod.id("item/fireclay_ball"));
+    // ULV/Steam Progression
     public static ItemEntry<Item> CARBON_FILAMENT = constructBasicItem("carbon_filament", EvolutionCoreMod.id("item/vactube/carbon_filament"));
     public static ItemEntry<Item> GRAPHITE_ELECTRODE = constructBasicItem("graphite_electrode", EvolutionCoreMod.id("item/vactube/graphite_electrode"));
     public static ItemEntry<Item> INCOMPLETE_VACUUM_TUBE_BASE = constructItem("incomplete_vacuum_tube_base", EvolutionCoreMod.id("item/vactube/incomplete_base"), SequencedAssemblyItem::new);
@@ -60,6 +62,7 @@ public class EvoItems {
     public static ItemEntry<Item> UXV_UNIVERSAL_1 = constructUniversalCircuit(12);
     public static ItemEntry<Item> OPV_UNIVERSAL_1 = constructUniversalCircuit(13);
     public static ItemEntry<Item> MAX_UNIVERSAL_1 = constructUniversalCircuit(14);
+    // Fuel Rods
     public static ItemEntry<Item> THORIUM_FUEL_ROD = constructFuelRod("thorium");
     public static ItemEntry<Item> URANIUM_238_FUEL_ROD = constructFuelRod("uranium_238");
     public static ItemEntry<Item> URANIUM_235_FUEL_ROD = constructFuelRod("uranium_235");
