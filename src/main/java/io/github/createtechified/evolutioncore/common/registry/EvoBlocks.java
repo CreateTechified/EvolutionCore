@@ -22,6 +22,13 @@ import net.minecraft.world.level.block.WallBlock;
 public class EvoBlocks {
     public static void init() {}
 
+    public static BlockEntry<Block> LP_STEAM_MACHINE_HULL = BlockConstructors.constructSidedBlock("lp_steam_machine_hull",
+            GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"), GTCEu.id("block/casings/steam/bronze/bottom"), GTCEu.id("block/casings/steam/bronze/top"), Block::new,
+            b -> b.lang("Low Pressure Steam Machine Hull").initialProperties(() -> Blocks.IRON_BLOCK).tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH));
+    public static BlockEntry<Block> HP_STEAM_MACHINE_HULL = BlockConstructors.constructSidedBlock("hp_steam_machine_hull",
+            EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"), GTCEu.id("block/casings/steam/steel/bottom"), GTCEu.id("block/casings/steam/steel/top"), Block::new,
+            b -> b.lang("High Pressure Steam Machine Hull").initialProperties(() -> Blocks.IRON_BLOCK).tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH));
+
     public static BlockEntry<Block> HP_STEAM_MACHINE_CASING = BlockConstructors.constructSteamCasingBlock("hp_steam_machine_casing", "High Pressure Steam Machine Casing");
     public static BlockEntry<ActiveBlock> HP_STEAM_FIREBOX_CASING = ActiveBlockConstructors.constructFirebox(new ActiveBlockConstructors.FireboxInfo("hp_steam_firebox_casing",
             EvolutionCoreMod.id("block/casings/steam/hp_steam_machine_casing"),

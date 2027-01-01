@@ -35,6 +35,8 @@ public class EvoRecipeInitializer {
         MachineShapedRecipes.init(c);
         pbfRecipes(c);
 
+        //TODO: move these out of the init class please
+
         // Stainless Steel Casings
         ASSEMBLER_RECIPES.recipeBuilder(EvolutionCoreMod.id("stainless_steel_firebox_casing"))
                 .inputItems(rod, StainlessSteel, 3)

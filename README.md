@@ -22,7 +22,7 @@ Overly complicated and mildly cluttered addon for GregTechCEu Modern.
 - There are probably more that I'm missing here...
 
 ### Dependencies
-- ForgeModLoader v47.4.0 (or later) | [Don't use NeoForge on 1.20.1!](https://github.com/neoforged/NeoForge/issues/2019)
-- GregTech-Modern v8.0.0-SNAPSHOT (or later) and its dependencies.
-- [AE2-UELM](https://www.curseforge.com/minecraft/mc-mods/ae2-uelm) v15.5.0-uelm (or later) and its dependencies.
-- Create v6.0.8
+- NeoForge 21.1.248 (or later).
+- GregTech-Modern 8.0.0-SNAPSHOT (or later) and its dependencies.
+- [AppliedEnergistics2](https://www.curseforge.com/minecraft/mc-mods/ae2) 19.4.17 (or later) and its dependencies.
+- Create 6.0.10 (or later).

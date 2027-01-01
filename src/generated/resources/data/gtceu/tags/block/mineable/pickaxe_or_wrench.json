@@ -1,5 +1,7 @@
 {
   "values": [
+    "evolutioncore:lp_steam_machine_hull",
+    "evolutioncore:hp_steam_machine_hull",
     "evolutioncore:hp_steam_machine_casing",
     "evolutioncore:solid_stainless_steel_machine_casing",
     "evolutioncore:stainless_steel_pipe_casing",
